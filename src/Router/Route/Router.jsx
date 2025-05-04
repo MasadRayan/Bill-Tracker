@@ -1,0 +1,26 @@
+import { createBrowserRouter } from "react-router"
+import Root from "../../Pages/Root/Root"
+import Home from "../../Pages/Home/Home"
+import AllBills from "../../Pages/AllBills/AllBills"
+import Profile from "../../Pages/Profile/Profile"
+
+export const router = createBrowserRouter([
+    {
+        path: "/",
+        Component: Root,
+        children: [
+            {
+                index: true,
+                Component: Home,
+            },
+            {
+                path: '/bills',
+                Component: AllBills,
+            },
+            {
+                path: '/profile',
+                Component: Profile,
+            }
+        ]
+    }
+])
