@@ -3,7 +3,7 @@ import React from 'react';
 const Accordian = () => {
     return (
         <>
-            <div className='flex flex-col justify-center items-center gap-8 mb-40'>
+            <div className='flex flex-col justify-center items-center gap-8'>
                 <div>
                     <p className='text-3xl font-bold text-center'>
                         Common questions about <span className='text-orange-400'>Bill Tracker</span>

@@ -14,8 +14,8 @@ const FindUs = () => {
   const position = [22.3752, 91.8349];
 
   return (
-    <div className="p-6 max-w-3xl mx-auto">
-      <h2 className="text-3xl font-bold mb-4">Find Us</h2>
+    <div className="p-6  mx-auto">
+      <h2 className="text-3xl text-center font-bold mb-8">Find Us</h2>
       <MapContainer center={position} zoom={13} scrollWheelZoom={true} style={{ height: "400px", width: "100%" }}>
         <TileLayer
           attribution='&copy; OpenStreetMap contributors'

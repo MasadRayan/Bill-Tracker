@@ -3,6 +3,7 @@ import Banner from '../../Components/Banner/Banner';
 import HappyClint from '../../Components/HappyClint/HappyClint';
 import UserAccount from '../../Components/UserAccount/UserAccount';
 import Accordian from '../../Components/Accordian/Accordian';
+import FindUs from '../../Components/Findus/FindUs';
 
 const Home = () => {
     return (
@@ -18,6 +19,9 @@ const Home = () => {
         </div>
         <div className='mt-20'>
             <Accordian></Accordian>
+        </div>
+        <div className='mt-20'>
+            <FindUs></FindUs>
         </div>
         </>
     );
