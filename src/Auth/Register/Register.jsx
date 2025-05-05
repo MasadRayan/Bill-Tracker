@@ -19,7 +19,7 @@ const Register = () => {
                     data-aos-easing="ease-out-cubic"
                     data-aos-duration="2000">
                     <div className="text-center ">
-                        <h1 className="text-5xl font-bold text-black">Login now!</h1>
+                        <h1 className="text-5xl font-bold text-black">Registe now!</h1>
                         <div className="py-6  text-black opacity-80  space-y-7 font-semibold text-lg ">
                             <p>
                                 Your journey of paying easyly starts here!
@@ -64,7 +64,7 @@ const Register = () => {
                                 placeholder="Password" />
                             </div>
                            
-                            <button className="btn w-fit mt-3 btn-neutral ">Login</button>
+                            <button className="btn w-fit mt-3 btn-neutral ">Register</button>
                             
                             <div className='mb-4'>
                                 <p>Already have an acount? <Link className='text-blue-800 hover:underline' to={'/login'}>Login</Link></p>
