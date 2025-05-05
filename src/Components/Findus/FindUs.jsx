@@ -4,31 +4,34 @@ import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 
 const redIcon = new L.Icon({
-  iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-red.png',
-  iconSize: [25, 41],
-  iconAnchor: [12, 41],
-  popupAnchor: [1, -34],
-});
+    iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-red.png',
+    iconSize: [25,40],
+    
+  });
+
 
 const FindUs = () => {
-  const position = [22.3752, 91.8349];
+    const position = [22.380237848381796, 91.8498747186482];
 
-  return (
-    <div className="p-6  mx-auto">
-      <h2 className="text-3xl text-center font-bold mb-8">Find Us</h2>
-      <MapContainer center={position} zoom={13} scrollWheelZoom={true} style={{ height: "400px", width: "100%" }}>
-        <TileLayer
-          attribution='&copy; OpenStreetMap contributors'
-          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-        />
-        <Marker position={position} icon={redIcon}>
-          <Popup>
-            We are here!
-          </Popup>
-        </Marker>
-      </MapContainer>
-    </div>
-  );
+    return (
+        <div className="p-6  mx-auto">
+            <h2 className="text-3xl text-center font-bold mb-8">Find Us</h2>
+            <div className='h-[400px] lg:h-[500px] w-100% rounded-2xl'>
+                <MapContainer center={position} zoom={13} scrollWheelZoom={true}
+                    style={{ height: '100%', width: '100%', }}>
+                    <TileLayer
+                        attribution='&copy; OpenStreetMap contributors'
+                        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                    />
+                    <Marker position={position} icon={redIcon}>
+                        <Popup>
+                            We are here!
+                        </Popup>
+                    </Marker>
+                </MapContainer>
+            </div>
+        </div>
+    );
 };
 
 export default FindUs;
