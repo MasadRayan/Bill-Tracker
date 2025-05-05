@@ -16,7 +16,7 @@ const UserAccount = () => {
         <>
             <div>
                 <div className='text-center mb-10'>
-                    <p className='text-3xl font-bold mb-3'>Open a Bill Tracker Account!</p>
+                    <p className='text-3xl font-bold mb-3'>Open a  <span className='text-orange-400'>Bill Tracker </span>Account!</p>
                     <p className='text-orange-400 text-lg font-medium'>2 easy step to opne Bill Tracker Account</p>
                 </div>
                 <div className='grid grid-cols-1 md:grid-cols-2 gap-10 px-5'>

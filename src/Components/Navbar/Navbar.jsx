@@ -31,8 +31,9 @@ const Navbar = () => {
                         {links}
                     </ul>
                 </div>
-                <div className="navbar-end">
+                <div className="navbar-end flex-col md:flex-row gap-4">
                 <Link to={'/login'} className="btn btn-soft text-xl btn-outline btn-primary">Login</Link>
+                <Link to={'/register'} className="btn btn-soft text-xl btn-outline btn-success">Register</Link>
                 </div>
             </div>
         </>
