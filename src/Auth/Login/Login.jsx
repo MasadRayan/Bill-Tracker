@@ -1,13 +1,20 @@
-import React from 'react';
+import React, { useContext } from 'react';
 import Navbar from '../../Components/Navbar/Navbar';
 import { Link } from 'react-router';
 import Footer from '../../Components/Footer/Footer';
+import { AuthContext } from '../../Context/AuthContext';
 
 
 const Login = () => {
 
-    const handlelogin  = (e) => {
+
+    const {signInUser} = useContext(AuthContext)
+
+
+    const handlelogin = (e) => {
         e.preventDefault();
+        const email = e.target.email.value;
+        const password = e.target.password.value;
     }
 
     return (
@@ -30,7 +37,7 @@ const Login = () => {
                                 Please login to unlock exclusive access to premium listings,
                                 expert insights, and unparalleled hospitality solutions.
                             </p>
-                            
+
                             <p>Team Bill Tracker !</p>
                         </div>
                     </div>
@@ -43,32 +50,31 @@ const Login = () => {
                         <form onSubmit={handlelogin} className="flex  flex-col  items-center gap-4">
                             <div className='mt-4 '>
                                 <label className="label">Email</label>
-                                <input 
-                                type="email" 
-                                className="input " 
-                                required
-                                placeholder="Email" />
+                                <input
+                                    type="email"
+                                    className="input "
+                                    required
+                                    name='email'
+                                    placeholder="Email" />
                             </div>
                             <div>
                                 <label className="label">Password</label>
-                                <input 
-                                type="password" 
-                                className="input" 
-                                required
-                                placeholder="Password" />
+                                <input
+                                    type="password"
+                                    className="input"
+                                    required
+                                    name='password'
+                                    placeholder="Password" />
                             </div>
                             <div><a className="link link-hover">Forgot password?</a></div>
-                            <button className="btn w-fit  btn-neutral ">Login</button>
+                            <button type='submit' className="btn w-fit  btn-neutral ">Login</button>
                             <div className='gap-2 flex justify-center items-center'>
                                 <hr className='w-10 md:w-12 lg:w-20' />
                                 <h1 className='text-lg font-semibold'>Login With</h1>
                                 <hr className='w-10 md:w-12 lg:w-20' />
                             </div>
                             <div className='w-8/12 mx-auto space-y-4 pl-4  flex flex-col justify-center items-center'>
-                                <button className="btn bg-black text-white border-black">
-                                    <svg aria-label="GitHub logo" width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="white" d="M12,2A10,10 0 0,0 2,12C2,16.42 4.87,20.17 8.84,21.5C9.34,21.58 9.5,21.27 9.5,21C9.5,20.77 9.5,20.14 9.5,19.31C6.73,19.91 6.14,17.97 6.14,17.97C5.68,16.81 5.03,16.5 5.03,16.5C4.12,15.88 5.1,15.9 5.1,15.9C6.1,15.97 6.63,16.93 6.63,16.93C7.5,18.45 8.97,18 9.54,17.76C9.63,17.11 9.89,16.67 10.17,16.42C7.95,16.17 5.62,15.31 5.62,11.5C5.62,10.39 6,9.5 6.65,8.79C6.55,8.54 6.2,7.5 6.75,6.15C6.75,6.15 7.59,5.88 9.5,7.17C10.29,6.95 11.15,6.84 12,6.84C12.85,6.84 13.71,6.95 14.5,7.17C16.41,5.88 17.25,6.15 17.25,6.15C17.8,7.5 17.45,8.54 17.35,8.79C18,9.5 18.38,10.39 18.38,11.5C18.38,15.32 16.04,16.16 13.81,16.41C14.17,16.72 14.5,17.33 14.5,18.26C14.5,19.6 14.5,20.68 14.5,21C14.5,21.27 14.66,21.59 15.17,21.5C19.14,20.16 22,16.42 22,12A10,10 0 0,0 12,2Z"></path></svg>
-                                    Login with GitHub
-                                </button>
+
 
                                 {/* Google */}
                                 <button className="btn bg-white text-black border-[#e5e5e5]">
@@ -83,7 +89,7 @@ const Login = () => {
                     </div>
                 </div>
             </div>
-            <div>
+            <div className='mt-20'>
                 <Footer></Footer>
             </div>
         </div>
@@ -91,3 +97,13 @@ const Login = () => {
 };
 
 export default Login;
+
+
+
+
+/**
+ * <button className="btn bg-black text-white border-black">
+                                    <svg aria-label="GitHub logo" width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="white" d="M12,2A10,10 0 0,0 2,12C2,16.42 4.87,20.17 8.84,21.5C9.34,21.58 9.5,21.27 9.5,21C9.5,20.77 9.5,20.14 9.5,19.31C6.73,19.91 6.14,17.97 6.14,17.97C5.68,16.81 5.03,16.5 5.03,16.5C4.12,15.88 5.1,15.9 5.1,15.9C6.1,15.97 6.63,16.93 6.63,16.93C7.5,18.45 8.97,18 9.54,17.76C9.63,17.11 9.89,16.67 10.17,16.42C7.95,16.17 5.62,15.31 5.62,11.5C5.62,10.39 6,9.5 6.65,8.79C6.55,8.54 6.2,7.5 6.75,6.15C6.75,6.15 7.59,5.88 9.5,7.17C10.29,6.95 11.15,6.84 12,6.84C12.85,6.84 13.71,6.95 14.5,7.17C16.41,5.88 17.25,6.15 17.25,6.15C17.8,7.5 17.45,8.54 17.35,8.79C18,9.5 18.38,10.39 18.38,11.5C18.38,15.32 16.04,16.16 13.81,16.41C14.17,16.72 14.5,17.33 14.5,18.26C14.5,19.6 14.5,20.68 14.5,21C14.5,21.27 14.66,21.59 15.17,21.5C19.14,20.16 22,16.42 22,12A10,10 0 0,0 12,2Z"></path></svg>
+                                    Login with GitHub
+                                </button>
+ */

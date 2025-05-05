@@ -1,11 +1,33 @@
-import React from 'react';
+import React, { useContext, useState } from 'react';
 import Navbar from '../../Components/Navbar/Navbar';
 import { Link } from 'react-router';
 import Footer from '../../Components/Footer/Footer';
+import { AuthContext } from '../../Context/AuthContext';
 
 const Register = () => {
+
+    const[errorMassage, setErrormassage] = useState('');
+    const {setUser, createWithEmail} = useContext(AuthContext);
+
+
     const handlelogin  = (e) => {
         e.preventDefault();
+        const name = e.target.name.value;
+        const photo = e.target.photo.value;
+        const email = e.target.email.value;
+        const password = e.target.password.value;
+
+        createWithEmail(email, password)
+        .then((userCredential) => {
+            const user = userCredential.user;
+            setUser(user);
+          })
+          .catch((error) => {
+            const errorMessage = error.message;
+            setErrormassage(errorMessage);
+          });
+        
+
     }
 
     return (
@@ -41,7 +63,10 @@ const Register = () => {
                         <form onSubmit={handlelogin} className="flex  flex-col  items-center gap-4">
                             <div className='mt-4 '>
                                 <label className="label">Name</label>
-                                <input type="text" className="input "  
+                                <input 
+                                type="text"
+                                className="input"
+                                name='name' 
                                 required
                                 placeholder="Name" />
                             </div>
@@ -49,18 +74,21 @@ const Register = () => {
                                 <label className="label">Photo URL</label>
                                 <input type="text" className="input "  
                                 required
+                                name='photo'
                                 placeholder="Photo URL" />
                             </div>
                             <div className='mt-4 '>
                                 <label className="label">Email</label>
                                 <input type="email" className="input "  
                                 required
+                                name='email'
                                 placeholder="Email" />
                             </div>
                             <div className='mt-4'>
                                 <label className="label">Password</label>
                                 <input type="password" className="input"  
                                 required
+                                name='password'
                                 placeholder="Password" />
                             </div>
                            
@@ -73,7 +101,7 @@ const Register = () => {
                     </div>
                 </div>
             </div>
-            <div>
+            <div className='mt-20'>
                 <Footer></Footer>
             </div>
         </div>
