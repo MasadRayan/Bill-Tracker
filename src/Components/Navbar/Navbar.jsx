@@ -32,7 +32,7 @@ const Navbar = () => {
                     </ul>
                 </div>
                 <div className="navbar-end">
-                <Link className="btn btn-soft text-xl btn-outline btn-primary">Login</Link>
+                <Link to={'/login'} className="btn btn-soft text-xl btn-outline btn-primary">Login</Link>
                 </div>
             </div>
         </>

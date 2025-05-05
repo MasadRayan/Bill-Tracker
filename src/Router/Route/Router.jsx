@@ -3,6 +3,8 @@ import Root from "../../Pages/Root/Root"
 import Home from "../../Pages/Home/Home"
 import AllBills from "../../Pages/AllBills/AllBills"
 import Profile from "../../Pages/Profile/Profile"
+import Login from "../../Auth/Login/Login"
+import Register from "../../Auth/Register/Register"
 
 export const router = createBrowserRouter([
     {
@@ -22,5 +24,13 @@ export const router = createBrowserRouter([
                 Component: Profile,
             }
         ]
+    },
+    {
+        path: '/login',
+        Component: Login,
+    },
+    {
+        path: '/register',
+        Component: Register,
     }
 ])
