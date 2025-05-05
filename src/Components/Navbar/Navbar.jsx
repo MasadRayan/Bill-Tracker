@@ -23,7 +23,7 @@ const Navbar = () => {
                     </div>
                     <div className='flex justify-center items-center gap-2 '>
                         <img className='w-[40px] object-cover'  src={logo} alt="" />
-                    <a className="font-bold text-xl">Bill tracker</a>
+                    <a className="font-bold text-xl text-orange-400">Bill tracker</a>
                     </div>
                 </div>
                 <div className="navbar-center hidden lg:flex">

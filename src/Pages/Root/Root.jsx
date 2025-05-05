@@ -9,10 +9,6 @@ const Root = () => {
             <nav>
             <Navbar></Navbar>
             </nav>
-
-            <div>
-                
-            </div>
             <Outlet></Outlet>
             <Footer></Footer>
         </div>
