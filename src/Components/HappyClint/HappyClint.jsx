@@ -1,6 +1,17 @@
-import React from 'react';
+import React, { useEffect } from 'react';
+import Aos from 'aos';
+import 'aos/dist/aos.css';
+
 
 const HappyClint = () => {
+
+    useEffect(() => {
+        Aos.init({
+            duration: 1000,
+            once: false, // this enables repeat animations
+        });
+    }, [])
+
     const clients = [
         {
             name: "John Doe",
@@ -30,7 +41,7 @@ const HappyClint = () => {
             <h2 className='text-2xl  md:text-4xl font-bold text-center mb-10'>Our Happy <span className='text-orange-400'>Clinents</span></h2>
             <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10'>
                 {
-                    clients.map((client, index) => <div key={index} className="card  bg-base-200 p-5 pt-7 shadow-sm">
+                    clients.map((client, index) => <div key={index} className="card  bg-base-200 p-5 pt-7 shadow-sm"  data-aos="fade-up">
                         <figure className='bg-base-300 py-4'>
                             <img
                                 className='w-full h-[250px] rounded-2xl object-contain'
