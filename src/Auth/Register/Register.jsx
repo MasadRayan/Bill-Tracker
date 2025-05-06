@@ -1,32 +1,65 @@
 import React, { useContext, useState } from 'react';
 import Navbar from '../../Components/Navbar/Navbar';
-import { Link } from 'react-router';
+import { Link, ScrollRestoration, useLocation, useNavigate } from 'react-router';
 import Footer from '../../Components/Footer/Footer';
 import { AuthContext } from '../../Context/AuthContext';
 
 const Register = () => {
 
-    const[errorMassage, setErrormassage] = useState('');
-    const {setUser, createWithEmail} = useContext(AuthContext);
+    const [errorMassage, setErrormassage] = useState('');
+    const { setUser, createWithEmail, updateuser } = useContext(AuthContext);
+    const location = useLocation();
+    const navigate = useNavigate();
 
 
-    const handlelogin  = (e) => {
+    const handlelogin = (e) => {
         e.preventDefault();
         const name = e.target.name.value;
         const photo = e.target.photo.value;
         const email = e.target.email.value;
         const password = e.target.password.value;
 
+        setErrormassage('');
+
+        if (!/.{6,}/.test(password)) {
+            setErrormassage("Your password should have at least 6 character");
+            return;
+        }
+        else if (!/(?=.*[A-Z])/.test(password)) {
+            setErrormassage("Your Password must contain one uppercase latter");
+            return;
+        }
+        else if (!/(?=.*[a-z])/.test(password)) {
+            setErrormassage("Your Password must contain one lowercase latter");
+            return;
+        }
+        else if (!/(?=.*\d)/.test(password)) {
+            setErrormassage("Your password mist contain a number");
+            return;
+        }
+
+        else {
+            setErrormassage("");
+        }
+
         createWithEmail(email, password)
-        .then((userCredential) => {
-            const user = userCredential.user;
-            setUser(user);
-          })
-          .catch((error) => {
-            const errorMessage = error.message;
-            setErrormassage(errorMessage);
-          });
-        
+            .then((userCredential) => {
+                const user = userCredential.user;
+
+                updateuser({ displayName: name, photoURL: photo })
+                    .then(() => {
+                        setUser({ ...user, displayName: name, photoURL: photo });
+                        navigate(`${location.state ? location.state : '/'}`);
+                    }).catch((error) => {
+                        const errorMessage = error.message;
+                        setErrormassage(errorMessage);
+                    });
+            })
+            .catch((error) => {
+                const errorMessage = error.message;
+                setErrormassage(errorMessage);
+            });
+
 
     }
 
@@ -50,7 +83,7 @@ const Register = () => {
                                 Please login to unlock exclusive access to premium listings,
                                 expert insights, and unparalleled hospitality solutions.
                             </p>
-                            
+
                             <p>Team Bill Tracker !</p>
                         </div>
                     </div>
@@ -61,49 +94,57 @@ const Register = () => {
                     data-aos-duration="2000">
                     <div className="">
                         <form onSubmit={handlelogin} className="flex  flex-col  items-center gap-4">
+                            {/* name */}
                             <div className='mt-4 '>
                                 <label className="label">Name</label>
-                                <input 
-                                type="text"
-                                className="input"
-                                name='name' 
-                                required
-                                placeholder="Name" />
+                                <input
+                                    type="text"
+                                    className="input"
+                                    name='name'
+                                    required
+                                    placeholder="Name" />
                             </div>
+                            {/* Photo */}
                             <div className='mt-4 '>
                                 <label className="label">Photo URL</label>
-                                <input type="text" className="input "  
-                                required
-                                name='photo'
-                                placeholder="Photo URL" />
+                                <input type="text" className="input "
+                                    required
+                                    name='photo'
+                                    placeholder="Photo URL" />
                             </div>
+                            {/* Email */}
                             <div className='mt-4 '>
                                 <label className="label">Email</label>
-                                <input type="email" className="input "  
-                                required
-                                name='email'
-                                placeholder="Email" />
+                                <input type="email" className="input "
+                                    required
+                                    name='email'
+                                    placeholder="Email" />
                             </div>
+                            {/* Password */}
                             <div className='mt-4'>
                                 <label className="label">Password</label>
-                                <input type="password" className="input"  
-                                required
-                                name='password'
-                                placeholder="Password" />
+                                <input type="password" className="input"
+                                    required
+                                    name='password'
+                                    placeholder="Password" />
                             </div>
-                           
+                            {
+                                errorMassage && <p className='text-red-500 text-xs font-semibold'>{errorMassage}</p>
+                            }
+
                             <button className="btn w-fit mt-3 btn-neutral ">Register</button>
-                            
-                            <div className='mb-4'>
-                                <p>Already have an acount? <Link className='text-blue-800 hover:underline' to={'/login'}>Login</Link></p>
-                            </div>
+
                         </form>
+                        <div className='mb-4 text-center mt-3'>
+                            <p>Already have an acount? <Link className='text-blue-800 hover:underline' to={'/login'}>Login</Link></p>
+                        </div>
                     </div>
                 </div>
             </div>
             <div className='mt-20'>
                 <Footer></Footer>
             </div>
+            <ScrollRestoration></ScrollRestoration>
         </div>
     );
 };
