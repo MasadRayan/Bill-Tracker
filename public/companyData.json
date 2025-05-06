@@ -1,0 +1,113 @@
+[
+    {
+      "id": 1,
+      "name": "DESCO",
+      "fullform": "Dhaka Electric Supply Company Limited",
+      "establishedYear": 1996,
+      "location": "Dhaka",
+      "image": "https://i.ibb.co.com/TxgJqDSy/1.png",
+      "bill_type": "Electricity",
+      "amount": 1720,
+      "due_date": "2025-03-22"
+    },
+    {
+      "id": 2,
+      "name": "NESCO",
+      "fullform": "Northern Electricity Supply Company Limited",
+      "establishedYear": 2016,
+      "location": "Rajshahi & Rangpur Division",
+      "image": "https://i.ibb.co.com/S4FprcPf/2.png",
+      "bill_type": "Electricity",
+      "amount": 1450,
+      "due_date": "2025-03-22"
+    },
+    {
+      "id": 3,
+      "name": "DPDC",
+      "fullform": "Dhaka Power Distribution Company Limited",
+      "establishedYear": 2005,
+      "location": "Dhaka",
+      "image": "https://i.ibb.co.com/67mtsk1Z/3.webp",
+      "bill_type": "Electricity",
+      "amount": 1980,
+      "due_date": "2025-03-22"
+    },
+    {
+      "id": 4,
+      "name": "WZPDCL",
+      "fullform": "West Zone Power Distribution Company Limited",
+      "establishedYear": 2002,
+      "location": "Khulna, Barishal, Faridpur",
+      "image": "https://i.ibb.co.com/7tWgvSVz/4.png",
+      "bill_type": "Electricity",
+      "amount": 1620,
+      "due_date": "2025-03-22"
+    },
+    {
+      "id": 5,
+      "name": "BPDB",
+      "fullform": "Bangladesh Power Development Board",
+      "establishedYear": 1972,
+      "location": "Nationwide",
+      "image": "https://i.ibb.co.com/bMpjs1Wm/5.jpg",
+      "bill_type": "Electricity",
+      "amount": 2100,
+      "due_date": "2025-03-22"
+    },
+    {
+      "id": 6,
+      "name": "Dhaka WASA",
+      "fullform": "Dhaka Water Supply and Sewerage Authority",
+      "establishedYear": 1963,
+      "location": "Dhaka",
+      "image": "https://i.ibb.co.com/hFphZSWS/6.jpg",
+      "bill_type": "Water",
+      "amount": 980,
+      "due_date": "2025-03-22"
+    },
+    {
+      "id": 7,
+      "name": "Chattogram WASA",
+      "fullform": "Chattogram Water Supply and Sewerage Authority",
+      "establishedYear": 1963,
+      "location": "Chattogram",
+      "image": "https://i.ibb.co.com/35XTTWrQ/7.jpg",
+      "bill_type": "Water",
+      "amount": 1120,
+      "due_date": "2025-03-22"
+    },
+    {
+      "id": 8,
+      "name": "Titas Gas",
+      "fullform": "Titas Gas Transmission and Distribution Company Limited",
+      "establishedYear": 1964,
+      "location": "Dhaka, Narayanganj, Munshiganj, etc.",
+      "image": "https://i.ibb.co.com/C54KKz7b/8.jpg",
+      "bill_type": "Gas",
+      "amount": 1245,
+      "due_date": "2025-03-22"
+    },
+    {
+      "id": 9,
+      "name": "Jalalabad Gas",
+      "fullform": "Jalalabad Gas Transmission and Distribution System Limited",
+      "establishedYear": 1986,
+      "location": "Sylhet Division",
+      "image": "https://i.ibb.co.com/xtwrGCMf/9.jpg",
+      "bill_type": "Gas",
+      "amount": 1340,
+      "due_date": "2025-03-22"
+    },
+    {
+      "id": 10,
+      "name": "Bakhrabad Gas",
+      "fullform": "Bakhrabad Gas Distribution Company Limited",
+      "establishedYear": 1980,
+      "location": "Comilla, Noakhali, Brahmanbaria",
+      "image": "https://i.ibb.co.com/5xKzyZDM/10.jpg",
+      "bill_type": "Gas",
+      "amount": 1510,
+      "due_date": "2025-03-22"
+    }
+  ]
+  

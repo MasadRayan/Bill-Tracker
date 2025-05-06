@@ -1,6 +1,6 @@
 import React from 'react';
 
-const AllBills = () => {
+const EachBill = () => {
     return (
         <div>
             
@@ -8,4 +8,4 @@ const AllBills = () => {
     );
 };
 
-export default AllBills;
+export default EachBill;

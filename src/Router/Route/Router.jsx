@@ -1,11 +1,13 @@
 import { createBrowserRouter } from "react-router"
 import Root from "../../Pages/Root/Root"
 import Home from "../../Pages/Home/Home"
-import AllBills from "../../Pages/AllBills/AllBills"
 import Profile from "../../Pages/Profile/Profile"
 import Login from "../../Auth/Login/Login"
 import Register from "../../Auth/Register/Register"
 import PrivateRoute from "../PrivateRoute/PrivateRoute"
+import Loading from "../../Components/Loading/Loading"
+import BillPage from "../../Pages/BillPage/BillPage"
+import EachBill from "../../Components/EachBill/EachBill"
 
 export const router = createBrowserRouter([
     {
@@ -15,20 +17,34 @@ export const router = createBrowserRouter([
             {
                 index: true,
                 Component: Home,
-            },
-            {
-                path: '/bills',
-                element: <PrivateRoute>
-                    <AllBills></AllBills>
-                </PrivateRoute>
-            },
+            }, 
             {
                 path: '/profile',
                 element: <PrivateRoute>
                     <Profile></Profile>
                 </PrivateRoute>
+            },
+            {
+                path: '*',
+                element: <div>No page found</div>
             }
         ]
+    },
+    {
+        path: '/bills',
+        element: <PrivateRoute>
+            <BillPage></BillPage>
+        </PrivateRoute>,
+        loader: () => fetch('/companyData.json'),
+        hydrateFallbackElement: <Loading></Loading>
+    },
+    {
+        path: '/bills/:id',
+        element: <PrivateRoute>
+            <EachBill></EachBill>
+        </PrivateRoute>,
+        loader: () => fetch('/companyData.json'),
+        hydrateFallbackElement: <Loading></Loading>
     },
     {
         path: '/login',
@@ -37,5 +53,9 @@ export const router = createBrowserRouter([
     {
         path: '/register',
         Component: Register,
+    },
+    {
+        path: '*',
+        element: <div>No page found</div>
     }
 ])

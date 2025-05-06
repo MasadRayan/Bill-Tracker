@@ -1,0 +1,51 @@
+import React from 'react';
+import { ScrollRestoration, useLoaderData } from 'react-router';
+import Navbar from '../../Components/Navbar/Navbar';
+import Footer from '../../Components/Footer/Footer';
+
+const BillPage = () => {
+    const datas = useLoaderData();
+    // const {id, name, fullform, establishedYear, location, image, bill_type, amount, due_date} =datas
+
+    return (
+        <>
+            <div className='container mx-auto'>
+                <div className='mb-20'>
+                    <Navbar></Navbar>
+                </div>
+                <p className='text-center text-3xl md:text-4xl font-bold mb-7'>All Bills</p>
+                <div className='grid grid-cols-1 gap-8 w-full'>
+                    {
+                        datas.map(data => (
+                            <div key={data.id} className='flex flex-col lg:flex-row justify-between items-center bg-base-300 shadow-xl rounded-2xl p-4 px-8'>
+                                <div className='flex gap-5 items-center'>
+                                    <img src={data.image} alt={data.name} className='rounded-2xl lg:w-30 w-20 h-20 lg:h-30 object-cover' />
+                                    <div>
+                                        <h2 className='font-bold text-2xl'>{data.name}</h2>
+                                        <p className='text-lg font-semibold'>Type: {data.bill_type} bill</p>
+                                        <p className='text-lg font-semibold'>Due: {data["due_date"]}</p>
+                                    </div>
+                                </div>
+                                <div className='flex items-center gap-3'>
+                                    <div>
+
+                                    </div>
+                                    <div className='flex items-center justify-center flex-col gap-5'>
+                                        <p className='text-3xl font-semibold text-blue-500'>৳{data.amount}</p>
+                                        <button className='btn btn-primary rounded-full'>See Details</button>
+                                    </div>
+                                </div>
+                            </div>
+                        ))
+                    }
+                </div>
+                <div className='mt-10'>
+                    <Footer></Footer>
+                </div>
+            </div>
+            <ScrollRestoration></ScrollRestoration>
+        </>
+    );
+};
+
+export default BillPage;
