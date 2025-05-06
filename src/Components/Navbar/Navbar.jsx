@@ -1,11 +1,33 @@
-import React from 'react';
+import React, { useContext } from 'react';
 import logo from "../../assets/logo.png"
 import { Link, NavLink } from 'react-router';
+import { AuthContext } from '../../Context/AuthContext';
+
+
+
 const Navbar = () => {
+
+    const { user, removeUser } = useContext(AuthContext);
+
+    const handleLogOut = () => {
+        removeUser()
+            .then(() => {
+                // Profile updated!
+                // ...
+            }).catch((error) => {
+                // An error occurred
+                // ...
+            });
+
+    }
+    
+
+
+
     const links = <>
-    <NavLink className={'mr-5 md:text-lg lg:text-xl font-semibold'} to={'/'}>Home</NavLink>
-    <NavLink className={'mr-5 md:text-lg lg:text-xl font-semibold'} to={'/bills'}>Bills</NavLink>
-    <NavLink className={'mr-5 md:text-lg lg:text-xl font-semibold'} to={'/profile'}>Profile</NavLink>
+        <NavLink className={'mr-5 md:text-lg lg:text-xl font-semibold'} to={'/'}>Home</NavLink>
+        <NavLink className={'mr-5 md:text-lg lg:text-xl font-semibold'} to={'/bills'}>Bills</NavLink>
+        <NavLink className={'mr-5 md:text-lg lg:text-xl font-semibold'} to={'/profile'}>Profile</NavLink>
     </>
     return (
         <>
@@ -22,8 +44,8 @@ const Navbar = () => {
                         </ul>
                     </div>
                     <div className='flex justify-center items-center gap-2 '>
-                        <img className='w-[40px] object-cover'  src={logo} alt="" />
-                    <a className="font-bold text-xl text-orange-400">Bill tracker</a>
+                        <img className='w-[40px] object-cover' src={logo} alt="" />
+                        <a className="font-bold text-xl text-orange-400">Bill tracker</a>
                     </div>
                 </div>
                 <div className="navbar-center hidden lg:flex">
@@ -31,10 +53,20 @@ const Navbar = () => {
                         {links}
                     </ul>
                 </div>
-                <div className="navbar-end flex-col md:flex-row gap-4">
-                <Link to={'/login'} className="btn btn-soft text-xl btn-outline btn-primary">Login</Link>
-                <Link to={'/register'} className="btn btn-soft text-xl btn-outline btn-success">Register</Link>
-                </div>
+                {
+                    user ? <div className="navbar-end flex-col md:flex-row gap-4">
+                        <img className='w-12 h-12 object-cover rounded-full' src={user.photoURL} referrerPolicy='no-referrer' alt="" />
+                        <button onClick={handleLogOut} className="btn btn-soft text-xl btn-outline btn-primary">
+                            Log Out
+                        </button>
+                    </div> :
+                        <div className="navbar-end flex-col md:flex-row gap-4">
+                            <Link to={'/login'} className="btn btn-soft text-xl btn-outline btn-primary">Login</Link>
+                            <Link to={'/register'} className="btn btn-soft text-xl btn-outline btn-success">Register</Link>
+                        </div>
+                }
+
+
             </div>
         </>
     );
