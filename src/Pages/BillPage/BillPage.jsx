@@ -30,7 +30,7 @@ const BillPage = () => {
                                 </div>
                                 <div className='flex  items-center gap-3'>
                                     
-                                    <div className='flex items-center justify-center flex-col gap-5'>
+                                    <div className='flex items-center justify-center flex-col gap-2 lg:gap-5 mt-5 md:mt-0'>
                                         <p className='text-3xl font-semibold text-blue-500'>৳{data.amount}</p>
                                         <Link to={`/bills/${data.id}`} className='btn btn-primary rounded-full'>See Details</Link>
                                     </div>

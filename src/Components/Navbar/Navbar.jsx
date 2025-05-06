@@ -1,13 +1,13 @@
-import React, { useContext } from 'react';
+import React, { useContext, useState } from 'react';
 import logo from "../../assets/logo.png"
 import { Link, NavLink } from 'react-router';
 import { AuthContext } from '../../Context/AuthContext';
 
 
-
 const Navbar = () => {
 
-    const { user, removeUser } = useContext(AuthContext);
+    const { user, removeUser, balance } = useContext(AuthContext);
+    const [showData, setShowData] = useState(false)
 
     const handleLogOut = () => {
         removeUser()
@@ -18,9 +18,8 @@ const Navbar = () => {
                 // An error occurred
                 // ...
             });
-
     }
-    
+
 
 
 
@@ -54,11 +53,27 @@ const Navbar = () => {
                     </ul>
                 </div>
                 {
-                    user ? <div className="navbar-end flex-col md:flex-row gap-4">
-                        <img className='w-12 h-12 object-cover rounded-full' src={user.photoURL} referrerPolicy='no-referrer' alt="" />
-                        <button onClick={handleLogOut} className="btn btn-soft text-xl btn-outline btn-primary">
-                            Log Out
-                        </button>
+                    user ? <div className="navbar-end ">
+                        <div>
+                            <img onClick={() => setShowData(!showData)}
+                                className='w-12 cursor-pointer h-12 object-cover rounded-full'
+                                src={user.photoURL}
+                                referrerPolicy='no-referrer'
+                                alt="" />
+                            <div>
+                                {
+                                    showData && <div className='flex bg-base-300 items-center rounded-xl flex-col gap-3 p-3 w-[250px] right-15 top-25 absolute '>
+                                        <p className='text-xl font-semibold'>
+                                            Total Balance: {balance}
+                                        </p>
+                                        <button onClick={handleLogOut} className="btn btn-soft text-xl btn-outline btn-primary">
+                                            Log Out
+                                        </button>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+
                     </div> :
                         <div className="navbar-end flex-col md:flex-row gap-4">
                             <Link to={'/login'} className="btn btn-soft text-xl btn-outline btn-primary">Login</Link>
