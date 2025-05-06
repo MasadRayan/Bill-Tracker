@@ -53,6 +53,7 @@ const Login = () => {
                 // Signed up 
                 const user = userCredential.user;
                 setUser(user);
+                navigate(`${location.state ? location.state : '/'}`);
             })
             .catch((error) => {
                 const errorMessage = error.message;

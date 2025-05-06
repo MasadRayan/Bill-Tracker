@@ -5,6 +5,7 @@ import AllBills from "../../Pages/AllBills/AllBills"
 import Profile from "../../Pages/Profile/Profile"
 import Login from "../../Auth/Login/Login"
 import Register from "../../Auth/Register/Register"
+import PrivateRoute from "../PrivateRoute/PrivateRoute"
 
 export const router = createBrowserRouter([
     {
@@ -17,11 +18,15 @@ export const router = createBrowserRouter([
             },
             {
                 path: '/bills',
-                Component: AllBills,
+                element: <PrivateRoute>
+                    <AllBills></AllBills>
+                </PrivateRoute>
             },
             {
                 path: '/profile',
-                Component: Profile,
+                element: <PrivateRoute>
+                    <Profile></Profile>
+                </PrivateRoute>
             }
         ]
     },
