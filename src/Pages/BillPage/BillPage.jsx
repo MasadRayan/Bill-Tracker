@@ -1,5 +1,5 @@
 import React from 'react';
-import { ScrollRestoration, useLoaderData } from 'react-router';
+import { Link, ScrollRestoration, useLoaderData } from 'react-router';
 import Navbar from '../../Components/Navbar/Navbar';
 import Footer from '../../Components/Footer/Footer';
 
@@ -32,7 +32,7 @@ const BillPage = () => {
                                     </div>
                                     <div className='flex items-center justify-center flex-col gap-5'>
                                         <p className='text-3xl font-semibold text-blue-500'>৳{data.amount}</p>
-                                        <button className='btn btn-primary rounded-full'>See Details</button>
+                                        <Link to={`/bills/${data.id}`} className='btn btn-primary rounded-full'>See Details</Link>
                                     </div>
                                 </div>
                             </div>

@@ -9,7 +9,10 @@ const googleProvider = new GoogleAuthProvider();
 const AuthProvider = ({ children }) => {
     const [user, setUser] = useState(null);
     const [loading, setLoading] = useState(true);
+    const [balance, setBalance] = useState(10000);
+    const [paid, setPaid] = useState([]);
 
+    console.log(balance);
     // console.log(user);
     const createWithEmail = (email, password) => {
         setLoading(true);
@@ -57,7 +60,11 @@ const AuthProvider = ({ children }) => {
         googleSignIn,
         removeUser,
         updateuser,
-        forgetPass
+        forgetPass,
+        balance,
+        setBalance,
+        paid,
+        setPaid
 
     }
     return <AuthContext value={authData}>
