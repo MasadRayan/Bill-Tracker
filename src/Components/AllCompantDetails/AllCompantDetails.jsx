@@ -101,7 +101,6 @@ const AllCompantDetails = () => {
                 We are Connected with
             </div>
             <Swiper
-                slidesPerView={3}
                 spaceBetween={30}
                 freeMode={true}
                 pagination={{
@@ -109,12 +108,23 @@ const AllCompantDetails = () => {
                 }}
                 modules={[FreeMode, Pagination]}
                 className="mySwiper"
+                breakpoints={{
+                    0: {
+                      slidesPerView: 1,
+                    },
+                    640: {
+                      slidesPerView: 2,
+                    },
+                    1024: {
+                      slidesPerView: 3,
+                    },
+                  }}
             >
 
                 {
                     coimpanies.map(company => <SwiperSlide key={company.id}>
                         <div className="card bg-base-100 shadow-sm">
-                            <figure className="px-10 pt-10">
+                            <figure className="lg:px-10 lg:pt-10">
                                 <img
                                     src={company.image}
                                     className="rounded-xl h-[240px] object-contain" />
