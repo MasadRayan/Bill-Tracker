@@ -1,9 +1,11 @@
-import React from 'react';
+import React, { useContext } from 'react';
 import { Link, ScrollRestoration, useLoaderData } from 'react-router';
 import Navbar from '../../Components/Navbar/Navbar';
 import Footer from '../../Components/Footer/Footer';
+import { AuthContext } from '../../Context/AuthContext';
 
 const BillPage = () => {
+    const {paid} = useContext(AuthContext);
     const datas = useLoaderData();
     // const {id, name, fullform, establishedYear, location, image, bill_type, amount, due_date} =datas
 
@@ -26,13 +28,18 @@ const BillPage = () => {
                                         <p className='text-lg font-semibold'>Due: {data["due_date"]}</p>
                                     </div>
                                 </div>
-                                <div className='flex items-center gap-3'>
-                                    <div>
-
-                                    </div>
+                                <div className='flex  items-center gap-3'>
+                                    
                                     <div className='flex items-center justify-center flex-col gap-5'>
                                         <p className='text-3xl font-semibold text-blue-500'>৳{data.amount}</p>
                                         <Link to={`/bills/${data.id}`} className='btn btn-primary rounded-full'>See Details</Link>
+                                    </div>
+                                    <div>
+                                        {
+                                            paid.includes(data.id) && <p className='text-3xl'>
+                                                ✅
+                                            </p>
+                                        }
                                     </div>
                                 </div>
                             </div>

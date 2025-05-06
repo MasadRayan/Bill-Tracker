@@ -1,5 +1,5 @@
 import React, { useContext } from 'react';
-import { useLoaderData, useParams } from 'react-router';
+import { Link, ScrollRestoration, useLoaderData, useParams } from 'react-router';
 import Navbar from '../Navbar/Navbar';
 import Footer from '../Footer/Footer';
 import { AuthContext } from '../../Context/AuthContext';
@@ -7,14 +7,14 @@ import { AuthContext } from '../../Context/AuthContext';
 const EachBill = () => {
     const { id } = useParams();
     const datas = useLoaderData();
-    const { setPaid, balance, setBalance } = useContext(AuthContext);
+    const { setPaid, paid, balance, setBalance } = useContext(AuthContext);
     // const {id, name, fullform, establishedYear, location, image, bill_type, amount, due_date} =datas
     const selectedData = datas.find(data => data.id == id);
-    // console.log(selectedData);
 
     const handleBalance = () => {
         const newBalance = balance - selectedData.amount;
         setBalance(newBalance);
+        setPaid([...paid, selectedData.id])
     }
 
     return (
@@ -34,15 +34,22 @@ const EachBill = () => {
                         <p className='text-lg font-semibold mb-4'>Location: {selectedData.location}</p>
                         <p className='text-xl font-semibold mb-2'>Type: {selectedData.bill_type} bill</p>
                         <p className='text-lg font-semibold mb-5'>Due: {selectedData["due_date"]}</p>
-                        <div className='flex items-center gap-20'>
-                            <button onClick={handleBalance} className='btn btn-soft btn-primary btn-outline'>Pay Bill</button>
-                        </div>
+                        {
+                            paid.includes(selectedData.id) ?
+                                <div className='flex items-center gap-10'>
+                                    <button disabled className='btn btn-soft btn-primary btn-outline'>Pay Bill</button>
+                                    <Link to={'/bills'} className='btn btn-soft btn-secondary btn-outline'>Back To All Bills</Link>
+                                </div> :
+                                <Link to={'/bills'} onClick={handleBalance} className='btn btn-soft btn-primary btn-outline'>Pay Bill</Link>
+                        }
+
                     </div>
                 </div>
                 <div className='mt-10'>
                     <Footer></Footer>
                 </div>
             </div>
+            <ScrollRestoration></ScrollRestoration>
         </>
     );
 };
