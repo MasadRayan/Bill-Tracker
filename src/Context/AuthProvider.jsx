@@ -10,6 +10,7 @@ const AuthProvider = ({ children }) => {
     const [loading, setLoading] = useState(true);
     const [balance, setBalance] = useState(10000);
     const [paid, setPaid] = useState([]);
+    // console.log(user);
     
     const createWithEmail = (email, password) => {
         setLoading(true);

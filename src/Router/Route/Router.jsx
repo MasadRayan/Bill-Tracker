@@ -8,6 +8,8 @@ import PrivateRoute from "../PrivateRoute/PrivateRoute"
 import Loading from "../../Components/Loading/Loading"
 import BillPage from "../../Pages/BillPage/BillPage"
 import EachBill from "../../Components/EachBill/EachBill"
+import ProfileShow from "../../Pages/ProfileShow/ProfileShow"
+import BillCategory from "../../Components/BillCategory/BillCategory"
 
 export const router = createBrowserRouter([
     {
@@ -20,6 +22,12 @@ export const router = createBrowserRouter([
             }, 
             {
                 path: '/profile',
+                element: <PrivateRoute>
+                    <ProfileShow></ProfileShow>
+                </PrivateRoute>
+            },
+            {
+                path: '/profile/update',
                 element: <PrivateRoute>
                     <Profile></Profile>
                 </PrivateRoute>
@@ -42,6 +50,14 @@ export const router = createBrowserRouter([
         path: '/bills/:id',
         element: <PrivateRoute>
             <EachBill></EachBill>
+        </PrivateRoute>,
+        loader: () => fetch('/companyData.json'),
+        hydrateFallbackElement: <Loading></Loading>
+    },
+    {
+        path: '/bills/:category',
+        element: <PrivateRoute>
+            <BillCategory></BillCategory>
         </PrivateRoute>,
         loader: () => fetch('/companyData.json'),
         hydrateFallbackElement: <Loading></Loading>
