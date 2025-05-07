@@ -30,7 +30,7 @@ const Navbar = () => {
     </>
     return (
         <>
-            <div className="navbar rounded-xl px-5 py-5 bg-base-300 sticky top-0 z-10000">
+            <div className="navbar rounded-xl px-5 py-5 bg-base-300 ">
                 <div className="navbar-start">
                     <div className="dropdown">
                         <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
@@ -62,7 +62,7 @@ const Navbar = () => {
                                 alt="" />
                             <div>
                                 {
-                                    showData && <div className='flex bg-base-300 items-center rounded-xl flex-col gap-3 p-3 w-[250px] right-15 top-25 absolute '>
+                                    showData && <div className='flex bg-base-300 items-center rounded-xl flex-col gap-3 p-3 w-[250px] right-15 top-27 absolute z-10000'>
                                         <p className='text-xl font-semibold'>
                                             Total Balance: {balance}
                                         </p>

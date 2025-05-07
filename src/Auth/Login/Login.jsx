@@ -3,6 +3,7 @@ import Navbar from '../../Components/Navbar/Navbar';
 import { Link, ScrollRestoration, useLocation, useNavigate } from 'react-router';
 import Footer from '../../Components/Footer/Footer';
 import { AuthContext } from '../../Context/AuthContext';
+import { toast } from 'react-toastify';
 
 
 const Login = () => {
@@ -39,7 +40,7 @@ const Login = () => {
 
         forgetPass(email)
             .then(() => {
-                alert("A reset email is sent to your Email Address")
+                toast.success("A reset email is sent to your Email Address")
             })
             .catch((error) => {
                 const errorMessage = error.message;
