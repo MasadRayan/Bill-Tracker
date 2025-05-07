@@ -25,9 +25,9 @@ const EachBill = () => {
                 </div>
                 <div className='flex justify-start items-center lg:gap-8 gap-10 flex-col md:flex-row bg-base-200 rounded-3xl py-5'>
                     <div>
-                        <img className='min-w-md object-cover' src={selectedData.image} alt="" />
+                        <img className='md:min-w-md object-cover' src={selectedData.image} alt="" />
                     </div>
-                    <div className='flex flex-col justify-center items-start '>
+                    <div className='flex flex-col justify-center items-start px-3 lg:px-0'>
                         <h2 className='font-bold text-2xl mb-2'>Company Name: {selectedData.name}</h2>
                         <p className='text-lg font-semibold mb-2'>Full Form: {selectedData.fullform}</p>
                         <p className='text-lg font-semibold mb-2'>Established at: {selectedData.establishedYear}</p>
@@ -35,14 +35,13 @@ const EachBill = () => {
                         <p className='text-xl font-semibold mb-2'>Type: {selectedData.bill_type} bill</p>
                         <p className='text-lg font-semibold mb-5'>Due: {selectedData["due_date"]}</p>
                         {
-                            paid.includes(selectedData.id) ?
+                            (paid.includes(selectedData.id)  )?
                                 <div className='flex items-center gap-10'>
                                     <button disabled className='btn btn-soft btn-primary btn-outline'>Pay Bill</button>
                                     <Link to={'/bills'} className='btn btn-soft btn-secondary btn-outline'>Back To All Bills</Link>
                                 </div> :
                                 <Link to={'/bills'} onClick={handleBalance} className='btn btn-soft btn-primary btn-outline'>Pay Bill</Link>
                         }
-
                     </div>
                 </div>
                 <div className='mt-10'>

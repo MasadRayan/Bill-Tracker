@@ -19,7 +19,7 @@ const BillPage = () => {
                 <div className='grid grid-cols-1 gap-8 w-full'>
                     {
                         datas.map(data => (
-                            <div key={data.id} className='flex flex-col lg:flex-row justify-between items-center bg-base-300 shadow-xl rounded-2xl p-4 px-8'>
+                            <div key={data.id} className='flex flex-col md:flex-row justify-between items-center bg-base-300 shadow-xl rounded-2xl p-4 px-8'>
                                 <div className='flex gap-5 items-center'>
                                     <img src={data.image} alt={data.name} className='rounded-2xl lg:w-30 w-20 h-20 lg:h-30 object-cover' />
                                     <div>
