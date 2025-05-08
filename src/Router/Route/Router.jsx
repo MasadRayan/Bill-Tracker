@@ -55,7 +55,7 @@ export const router = createBrowserRouter([
         hydrateFallbackElement: <Loading></Loading>
     },
     {
-        path: '/bills/:category',
+        path: '/billing/:category',
         element: <PrivateRoute>
             <BillCategory></BillCategory>
         </PrivateRoute>,

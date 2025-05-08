@@ -3,9 +3,10 @@ import { Link, ScrollRestoration, useLoaderData } from 'react-router';
 import Navbar from '../../Components/Navbar/Navbar';
 import Footer from '../../Components/Footer/Footer';
 import { AuthContext } from '../../Context/AuthContext';
+import { IoIosArrowDown } from "react-icons/io";
 
 const BillPage = () => {
-    const {paid} = useContext(AuthContext);
+    const { paid } = useContext(AuthContext);
     const datas = useLoaderData();
     // const {id, name, fullform, establishedYear, location, image, bill_type, amount, due_date} =datas
 
@@ -15,7 +16,16 @@ const BillPage = () => {
                 <div className='mb-20'>
                     <Navbar></Navbar>
                 </div>
-                <p className='text-center text-3xl md:text-4xl font-bold mb-7'>All Bills</p>
+                <div className='mb-7 text-center'>
+                    <details className="dropdown">
+                        <summary className="btn m-1 font-medium text-2xl">All Bills <IoIosArrowDown /></summary>
+                        <ul className="menu dropdown-content bg-base-100 rounded-box z-1 w-52 p-2 shadow-sm text-xl font-semibold gap-3">
+                            <Link to={`/billing/Electricity`}><li>Electric Bill</li></Link> 
+                            <Link to={`/billing/Water`}><li>Water Bill</li></Link> 
+                            <Link to={`/billing/Gas`}><li>Gas Bill</li></Link> 
+                        </ul>
+                    </details>
+                </div>
                 <div className='grid grid-cols-1 gap-8 w-full'>
                     {
                         datas.map(data => (
@@ -29,7 +39,7 @@ const BillPage = () => {
                                     </div>
                                 </div>
                                 <div className='flex  items-center gap-3'>
-                                    
+
                                     <div className='flex items-center justify-center flex-col gap-2 lg:gap-5 mt-5 md:mt-0'>
                                         <p className='text-3xl font-semibold text-blue-500'>৳{data.amount}</p>
                                         <Link to={`/bills/${data.id}`} className='btn btn-primary rounded-full'>See Details</Link>
