@@ -9,7 +9,6 @@ import { useLocation } from 'react-router';
 
 const Home = () => {
      const location = useLocation();
-     console.log(location);
 
     useEffect(() => {
         document.title = "Home";

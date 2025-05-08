@@ -9,7 +9,6 @@ const Profile = () => {
     const { updateuser, user, setUser } = useContext(AuthContext);
     const [errorMessage, setErrormassage] = useState("");
     const location = useLocation();
-    console.log(location);
 
     useEffect(() => {
         document.title = "Update-Profile";

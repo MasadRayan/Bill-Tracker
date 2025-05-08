@@ -16,7 +16,6 @@ const Login = () => {
     const navigate = useNavigate()
     const emailRef = useRef();
 
-    console.log(location);
     useEffect(() => {
         document.title = "Login";
     }, [location.pathname]);

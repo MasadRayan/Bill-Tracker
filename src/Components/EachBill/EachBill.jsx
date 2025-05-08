@@ -11,7 +11,6 @@ const EachBill = () => {
     const { setPaid, paid, balance, setBalance } = useContext(AuthContext);
     // const {id, name, fullform, establishedYear, location, image, bill_type, amount, due_date} =datas
     const selectedData = datas.find(data => data.id == id);
-    console.log(location);
     const handleBalance = () => {
         const newBalance = balance - selectedData.amount;
         setBalance(newBalance);

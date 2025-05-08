@@ -14,7 +14,6 @@ const Register = () => {
     const location = useLocation();
     const navigate = useNavigate();
 
-    console.log(location);
     useEffect(() => {
         document.title = "Register";
     }, [location.pathname]);

@@ -9,16 +9,13 @@ const BillCategory = () => {
     const { category } = useParams();
     const dataFromLoader = useLoaderData();
     const { paid } = useContext(AuthContext);
-    // console.log(category, data);
     const location = useLocation();
-    console.log(location);
     
     useEffect(() => {
         document.title = `${category} Bills`;
       }, [location.pathname]);
 
     const datas = dataFromLoader.filter(data => data.bill_type === category);
-    console.log(datas);
 
     return (
         <>

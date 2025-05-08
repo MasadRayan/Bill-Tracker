@@ -8,9 +8,8 @@ const ProfileShow = () => {
     const name = user.displayName;
     const email = user.email;
     const photo = user.photoURL;
-    // console.log(name, photo, email);
     const location = useLocation();
-    console.log(location);
+    console.log(user);
 
     useEffect(() => {
         document.title = "Profile";

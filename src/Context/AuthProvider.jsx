@@ -3,14 +3,15 @@ import { AuthContext } from './AuthContext';
 import { createUserWithEmailAndPassword, GoogleAuthProvider, onAuthStateChanged, sendPasswordResetEmail, signInWithEmailAndPassword, signInWithPopup, signOut, updateProfile } from 'firebase/auth';
 import { auth } from '../../firebase.init';
 
-const googleProvider = new GoogleAuthProvider();
+
 
 const AuthProvider = ({ children }) => {
+    const googleProvider = new GoogleAuthProvider();
     const [user, setUser] = useState(null);
     const [loading, setLoading] = useState(true);
     const [balance, setBalance] = useState(10000);
     const [paid, setPaid] = useState([]);
-    // console.log(user);
+
     
     const createWithEmail = (email, password) => {
         setLoading(true);
