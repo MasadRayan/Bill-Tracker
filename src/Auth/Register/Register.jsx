@@ -3,9 +3,12 @@ import Navbar from '../../Components/Navbar/Navbar';
 import { Link, ScrollRestoration, useLocation, useNavigate } from 'react-router';
 import Footer from '../../Components/Footer/Footer';
 import { AuthContext } from '../../Context/AuthContext';
+import { FaRegEye } from "react-icons/fa";
+import { FaRegEyeSlash } from "react-icons/fa";
 
 const Register = () => {
 
+    const [pass, setPass] = useState(false);
     const [errorMassage, setErrormassage] = useState('');
     const { setUser, createWithEmail, updateuser } = useContext(AuthContext);
     const location = useLocation();
@@ -23,7 +26,7 @@ const Register = () => {
         const email = e.target.email.value;
         const password = e.target.password.value;
 
-     
+
 
         setErrormassage('');
 
@@ -65,8 +68,6 @@ const Register = () => {
                 const errorMessage = error.message;
                 setErrormassage(errorMessage);
             });
-
-
     }
 
     return (
@@ -127,12 +128,23 @@ const Register = () => {
                                     placeholder="Email" />
                             </div>
                             {/* Password */}
-                            <div className='mt-4'>
+                            <div className='mt-4 '>
                                 <label className="label">Password</label>
-                                <input type="password" className="input"
-                                    required
-                                    name='password'
-                                    placeholder="Password" />
+                                <div className='relative w-full'>
+                                    <input
+                                        type={pass? 'text' : "password"}
+                                        className="input"
+                                        required
+                                        name='password'
+                                        placeholder="Password" />
+
+
+                                    <button onClick={() => {setPass(!pass)}} type='button' className='btn-xs absolute top-2.5 right-4'>
+                                       {
+                                        pass ? <FaRegEyeSlash size={20} /> :  <FaRegEye size={20}/>
+                                       }
+                                    </button>
+                                </div>
                             </div>
                             {
                                 errorMassage && <p className='text-red-500 text-xs font-semibold'>{errorMassage}</p>

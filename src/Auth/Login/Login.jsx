@@ -4,10 +4,12 @@ import { Link, ScrollRestoration, useLocation, useNavigate } from 'react-router'
 import Footer from '../../Components/Footer/Footer';
 import { AuthContext } from '../../Context/AuthContext';
 import { toast } from 'react-toastify';
-
+import { FaRegEye } from "react-icons/fa";
+import { FaRegEyeSlash } from "react-icons/fa";
 
 const Login = () => {
 
+    const [pass, setPass] = useState(false);
     const [errorMessage, setErrormassage] = useState("");
     const location = useLocation();
     const { signInUser, setUser, forgetPass, googleSignIn } = useContext(AuthContext);
@@ -100,6 +102,7 @@ const Login = () => {
                     data-aos-duration="2000">
 
                     <form onSubmit={handlelogin} className="flex  flex-col  items-center gap-4">
+                        {/* email */}
                         <div className='mt-4 '>
                             <label className="label">Email</label>
                             <input
@@ -110,14 +113,24 @@ const Login = () => {
                                 ref={emailRef}
                                 placeholder="Email" />
                         </div>
-                        <div>
+                        {/* password */}
+                        <div className='mt-4 '>
                             <label className="label">Password</label>
-                            <input
-                                type="password"
-                                className="input"
-                                required
-                                name='password'
-                                placeholder="Password" />
+                            <div className='relative w-full'>
+                                <input
+                                    type={pass ? 'text' : "password"}
+                                    className="input"
+                                    required
+                                    name='password'
+                                    placeholder="Password" />
+
+
+                                <button onClick={() => { setPass(!pass) }} type='button' className='btn-xs absolute top-2.5 right-4'>
+                                    {
+                                        pass ? <FaRegEyeSlash size={20} /> : <FaRegEye size={20} />
+                                    }
+                                </button>
+                            </div>
                         </div>
                         <div><a onClick={handleforgetpass} className="link link-hover">Forgot password?</a></div>
                         {
