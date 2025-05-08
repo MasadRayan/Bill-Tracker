@@ -10,6 +10,7 @@ import BillPage from "../../Pages/BillPage/BillPage"
 import EachBill from "../../Components/EachBill/EachBill"
 import ProfileShow from "../../Pages/ProfileShow/ProfileShow"
 import BillCategory from "../../Components/BillCategory/BillCategory"
+import ErrorPage from "../../Components/ErrorPage/ErrorPage"
 
 export const router = createBrowserRouter([
     {
@@ -32,10 +33,7 @@ export const router = createBrowserRouter([
                     <Profile></Profile>
                 </PrivateRoute>
             },
-            {
-                path: '*',
-                element: <div>No page found</div>
-            }
+            
         ]
     },
     {
@@ -72,6 +70,6 @@ export const router = createBrowserRouter([
     },
     {
         path: '*',
-        element: <div>No page found</div>
+        Component: ErrorPage
     }
 ])
