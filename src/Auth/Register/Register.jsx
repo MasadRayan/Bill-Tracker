@@ -1,4 +1,4 @@
-import React, { useContext, useState } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import Navbar from '../../Components/Navbar/Navbar';
 import { Link, ScrollRestoration, useLocation, useNavigate } from 'react-router';
 import Footer from '../../Components/Footer/Footer';
@@ -11,6 +11,10 @@ const Register = () => {
     const location = useLocation();
     const navigate = useNavigate();
 
+    console.log(location);
+    useEffect(() => {
+        document.title = "Register";
+    }, [location.pathname]);
 
     const handlelogin = (e) => {
         e.preventDefault();
@@ -18,6 +22,8 @@ const Register = () => {
         const photo = e.target.photo.value;
         const email = e.target.email.value;
         const password = e.target.password.value;
+
+     
 
         setErrormassage('');
 

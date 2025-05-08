@@ -1,4 +1,4 @@
-import React, { useContext, useRef, useState } from 'react';
+import React, { useContext, useEffect, useRef, useState } from 'react';
 import Navbar from '../../Components/Navbar/Navbar';
 import { Link, ScrollRestoration, useLocation, useNavigate } from 'react-router';
 import Footer from '../../Components/Footer/Footer';
@@ -14,11 +14,17 @@ const Login = () => {
     const navigate = useNavigate()
     const emailRef = useRef();
 
+    console.log(location);
+    useEffect(() => {
+        document.title = "Login";
+    }, [location.pathname]);
 
     const handlelogin = (e) => {
         e.preventDefault();
         const email = e.target.email.value;
         const password = e.target.password.value;
+
+
 
         setErrormassage("");
 

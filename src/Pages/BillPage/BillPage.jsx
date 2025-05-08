@@ -1,4 +1,4 @@
-import React, { useContext } from 'react';
+import React, { useContext, useEffect } from 'react';
 import { Link, ScrollRestoration, useLoaderData } from 'react-router';
 import Navbar from '../../Components/Navbar/Navbar';
 import Footer from '../../Components/Footer/Footer';
@@ -9,6 +9,9 @@ const BillPage = () => {
     const { paid } = useContext(AuthContext);
     const datas = useLoaderData();
     // const {id, name, fullform, establishedYear, location, image, bill_type, amount, due_date} =datas
+    useEffect(() => {
+        document.title = "All Bills";
+      }, []); 
 
     return (
         <>
@@ -20,9 +23,9 @@ const BillPage = () => {
                     <details className="dropdown">
                         <summary className="btn m-1 font-medium text-2xl">All Bills <IoIosArrowDown /></summary>
                         <ul className="menu dropdown-content bg-base-100 rounded-box z-1 w-52 p-2 shadow-sm text-xl font-semibold gap-3">
-                            <Link to={`/billing/Electricity`}><li>Electric Bill</li></Link> 
-                            <Link to={`/billing/Water`}><li>Water Bill</li></Link> 
-                            <Link to={`/billing/Gas`}><li>Gas Bill</li></Link> 
+                            <Link to={`/billing/Electricity`}><li>Electric Bill</li></Link>
+                            <Link to={`/billing/Water`}><li>Water Bill</li></Link>
+                            <Link to={`/billing/Gas`}><li>Gas Bill</li></Link>
                         </ul>
                     </details>
                 </div>
@@ -30,8 +33,11 @@ const BillPage = () => {
                     {
                         datas.map(data => (
                             <div key={data.id} className='flex flex-col md:flex-row justify-between items-center bg-base-300 shadow-xl rounded-2xl p-4 px-8'>
-                                <div className='flex gap-5 items-center'>
-                                    <img src={data.image} alt={data.name} className='rounded-2xl lg:w-30 w-20 h-20 lg:h-30 object-cover' />
+                                <div className='flex gap-5 items-center '>
+                                    <div className='relative'>
+                                        <img src={data.image} alt={data.name} className='rounded-2xl lg:w-40 w-20 h-20 lg:h-40 object-cover' />
+                                        <img className='h-[35px] w-[35px] absolute bottom-2.5 left-30 bg-base-300' src={data.icon} alt="" />
+                                    </div>
                                     <div>
                                         <h2 className='font-bold text-2xl'>{data.name}</h2>
                                         <p className='text-lg font-semibold'>Type: {data.bill_type} bill</p>

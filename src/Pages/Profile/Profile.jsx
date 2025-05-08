@@ -1,12 +1,19 @@
-import React, { useContext, useState } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import { AuthContext } from '../../Context/AuthContext';
 import { toast } from 'react-toastify';
-import { ScrollRestoration, useNavigate } from 'react-router';
+import { ScrollRestoration, useLocation, useNavigate } from 'react-router';
 
 
 const Profile = () => {
+    
     const { updateuser, user, setUser } = useContext(AuthContext);
     const [errorMessage, setErrormassage] = useState("");
+    const location = useLocation();
+    console.log(location);
+
+    useEffect(() => {
+        document.title = "Update-Profile";
+    }, [location.pathname]);
 
 
     const handlesubmit = e => {
@@ -22,6 +29,7 @@ const Profile = () => {
                 const errorMessage = error.message;
                 setErrormassage(errorMessage);
             });
+
     }
 
     return (

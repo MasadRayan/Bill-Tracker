@@ -9,7 +9,7 @@
     "bill_type": "Electricity",
     "amount": 1720,
     "due_date": "2025-03-22",
-    "icon": "https://cdn-icons-png.flaticon.com/512/888/888878.png" 
+    "icon": "https://i.ibb.co.com/9FTm5rf/download.png" 
   },
   {
     "id": 2,
@@ -21,7 +21,7 @@
     "bill_type": "Electricity",
     "amount": 1450,
     "due_date": "2025-03-22",
-    "icon": "https://cdn-icons-png.flaticon.com/512/888/888878.png"
+    "icon": "https://i.ibb.co.com/9FTm5rf/download.png"
   },
   {
     "id": 3,
@@ -33,7 +33,7 @@
     "bill_type": "Electricity",
     "amount": 1980,
     "due_date": "2025-03-22",
-    "icon": "https://cdn-icons-png.flaticon.com/512/888/888878.png"
+    "icon": "https://i.ibb.co.com/9FTm5rf/download.png"
   },
   {
     "id": 4,
@@ -45,7 +45,7 @@
     "bill_type": "Electricity",
     "amount": 1620,
     "due_date": "2025-03-22",
-    "icon": "https://cdn-icons-png.flaticon.com/512/888/888878.png"
+    "icon": "https://i.ibb.co.com/9FTm5rf/download.png"
   },
   {
     "id": 5,
@@ -57,7 +57,7 @@
     "bill_type": "Electricity",
     "amount": 2100,
     "due_date": "2025-03-22",
-    "icon": "https://cdn-icons-png.flaticon.com/512/888/888878.png"
+    "icon": "https://i.ibb.co.com/9FTm5rf/download.png"
   },
   {
     "id": 6,
@@ -65,11 +65,11 @@
     "fullform": "Dhaka Water Supply and Sewerage Authority",
     "establishedYear": 1963,
     "location": "Dhaka",
-    "image": "https://i.ibb.co.com/hFphZSWS/6.jpg",
+    "image": "https://i.ibb.co.com/s9LYyt6F/download.jpg",
     "bill_type": "Water",
     "amount": 980,
     "due_date": "2025-03-22",
-    "icon": "https://cdn-icons-png.flaticon.com/512/728/728093.png"
+    "icon": "https://i.ibb.co.com/nsVyhk9w/download-1.png"
   },
   {
     "id": 7,
@@ -81,7 +81,7 @@
     "bill_type": "Water",
     "amount": 1120,
     "due_date": "2025-03-22",
-    "icon": "https://cdn-icons-png.flaticon.com/512/728/728093.png"
+    "icon": "https://i.ibb.co.com/nsVyhk9w/download-1.png"
   },
   {
     "id": 8,
@@ -93,7 +93,7 @@
     "bill_type": "Gas",
     "amount": 1245,
     "due_date": "2025-03-22",
-    "icon": "https://cdn-icons-png.flaticon.com/512/2972/2972185.png"
+    "icon": "https://i.ibb.co.com/1tqWYc1C/download-2.png"
   },
   {
     "id": 9,
@@ -105,7 +105,7 @@
     "bill_type": "Gas",
     "amount": 1340,
     "due_date": "2025-03-22",
-    "icon": "https://cdn-icons-png.flaticon.com/512/2972/2972185.png"
+    "icon": "https://i.ibb.co.com/1tqWYc1C/download-2.png"
   },
   {
     "id": 10,
@@ -117,6 +117,7 @@
     "bill_type": "Gas",
     "amount": 1510,
     "due_date": "2025-03-22",
-    "icon": "https://cdn-icons-png.flaticon.com/512/2972/2972185.png"
+    "icon": "https://i.ibb.co.com/1tqWYc1C/download-2.png"
   }
 ]
+

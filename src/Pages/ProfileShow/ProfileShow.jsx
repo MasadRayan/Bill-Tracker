@@ -1,6 +1,6 @@
-import React, { useContext } from 'react';
+import React, { useContext, useEffect } from 'react';
 import { AuthContext } from '../../Context/AuthContext';
-import { Link } from 'react-router';
+import { Link, useLocation } from 'react-router';
 
 const ProfileShow = () => {
 
@@ -9,6 +9,12 @@ const ProfileShow = () => {
     const email = user.email;
     const photo = user.photoURL;
     // console.log(name, photo, email);
+    const location = useLocation();
+    console.log(location);
+
+    useEffect(() => {
+        document.title = "Profile";
+    }, [location.pathname]);
 
     return (
         <div className='mx-2 md:mx-0'>

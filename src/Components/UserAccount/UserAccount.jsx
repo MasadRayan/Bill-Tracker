@@ -20,7 +20,7 @@ const UserAccount = () => {
                     <p className='text-orange-400 text-lg font-medium'>2 easy step to opne Bill Tracker Account</p>
                 </div>
                 <div className='grid grid-cols-1 md:grid-cols-2 gap-10 px-5'>
-                    <div className='flex flex-col justify-center items-center' data-aos="fade-right">
+                    <div className='flex flex-col justify-center items-center' data-aos="fade-up">
                         <div className='bg-base-200 p-5 rounded-3xl'>
                             <img
                                 className='w-[120px]'
@@ -31,7 +31,7 @@ const UserAccount = () => {
                             <p className='w-8/12 text-center'>Create a Account with email and pass and give your digital picture</p>
                         </div>
                     </div>
-                    <div className='flex flex-col justify-center items-center' data-aos="fade-left">
+                    <div className='flex flex-col justify-center items-center' data-aos="fade-up">
                         <div className='bg-base-200 p-5 rounded-3xl'>
                             <img
                                 className='w-[120px]'
