@@ -36,7 +36,7 @@ const BillPage = () => {
                                 <div className='flex gap-5 items-center '>
                                     <div className='relative'>
                                         <img src={data.image} alt={data.name} className='rounded-2xl lg:w-40 w-20 h-20 lg:h-40 object-cover' />
-                                        <img className='h-[35px] w-[35px] absolute bottom-2.5 left-30 bg-base-300' src={data.icon} alt="" />
+                                        <img className='h-[35px] w-[35px] absolute bottom-2 lg:bottom-2.5 lg:left-30 left-10 bg-base-300' src={data.icon} alt="" />
                                     </div>
                                     <div>
                                         <h2 className='font-bold text-2xl'>{data.name}</h2>
