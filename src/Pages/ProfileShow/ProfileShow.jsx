@@ -9,7 +9,7 @@ const ProfileShow = () => {
     const email = user.email;
     const photo = user.photoURL;
     const location = useLocation();
-    console.log(user);
+
 
     useEffect(() => {
         document.title = "Profile";
